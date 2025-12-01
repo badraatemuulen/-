@@ -25,6 +25,8 @@ let con = can.getContext("2d");
 can.width = CANVAS_W;
 can.height = CANVAS_H;
 
+con.imageSmoothingEnabled = false;
+
 //フィールド（仮想画面）
 let vcan = document.createElement("canvas");
 let vcon = vcan.getContext("2d");
@@ -44,6 +46,7 @@ let key = [];
 let teki=[];
 let tama=[];
 let jiki = new Jiki();
+//teki[0] = new Teki(75, 200<<8, 200<<8, 0, 0); テスト
 
 //ファイル読み込み
 let spriteImage = new Image();
@@ -108,6 +111,10 @@ function putInfo(){
 
 //ゲームループ
 function gameLoop(){
+
+    if( rand(0, 10)==1 )
+    teki.push(new Teki(39, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+
     updateAll();
     drawAll();
     putInfo();
