@@ -43,7 +43,9 @@ let star = [];
 //キーボードの状態
 let key = [];
 
+//オブジェクト達
 let teki=[];
+let teta=[];
 let tama=[];
 let jiki = new Jiki();
 //teki[0] = new Teki(75, 200<<8, 200<<8, 0, 0); テスト
@@ -75,6 +77,7 @@ function drawObj(obj){
 function updateAll(){
     updateObj(star);
     updateObj(tama);
+    updateObj(teta);
     updateObj(teki);
     jiki.update();
 }
@@ -85,9 +88,10 @@ function drawAll(){
     vcon.fillRect(camera_x, camera_y, SCREEN_W, SCREEN_H);
     
     drawObj(star);
-    drawObj(teki);
     drawObj(tama);
     jiki.draw();
+    drawObj(teta);
+    drawObj(teki);
 
     //自機の範囲　０～FIELD_W
     //カメラの範囲　０～(FIELD_W - SCREEN_W)
@@ -106,6 +110,7 @@ function putInfo(){
             con.fillStyle = "white";
             con.fillText("Tama:"+tama.length, 20, 20);
             con.fillText("Enemy:"+teki.length, 20, 40);
+            con.fillText("Teta:"+teta.length, 20, 60);
     }
 }
 

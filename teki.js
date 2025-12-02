@@ -2,7 +2,6 @@
 
 //敵弾クラス
 class Teta extends CharaBase{
-    
 }
 
 //敵クラス
@@ -23,8 +22,18 @@ update(){
         else if( jiki.x > this.x && this.vx>-400) this.vx-= 30;
     }
 
-    if( Math.abs( jiki.y - this.y ) < (100<<8)){
+    if( Math.abs( jiki.y - this.y ) < (100<<8) && !this.flag){
         this.flag = true;
+
+        let an, dx, dy;
+        an = Math.atan2( jiki.y - this.y, jiki.x - this.x );
+
+        an += rand( -10, 10 )* Math.PI/180;
+
+        dx = Math.cos( an )* 1000;
+        dy = Math.sin( an )* 1000;
+
+        teta.push( new Teta( 15, this.x, this.y, dx, dy));
     }
     if( this.flag && this.vy > -800) this.vy -= 30;
 }
