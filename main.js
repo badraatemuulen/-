@@ -47,6 +47,7 @@ let key = [];
 let teki=[];
 let teta=[];
 let tama=[];
+let expl=[];
 let jiki = new Jiki();
 //teki[0] = new Teki(75, 200<<8, 200<<8, 0, 0); テスト
 
@@ -79,12 +80,13 @@ function updateAll(){
     updateObj(tama);
     updateObj(teta);
     updateObj(teki);
+    updateObj(expl);
     jiki.update();
 }
 
 //描画の処理
 function drawAll(){
-    vcon.fillStyle = "black";
+    vcon.fillStyle = (jiki.damage)?"red" : "black";
     vcon.fillRect(camera_x, camera_y, SCREEN_W, SCREEN_H);
     
     drawObj(star);
@@ -92,6 +94,7 @@ function drawAll(){
     jiki.draw();
     drawObj(teta);
     drawObj(teki);
+    drawObj(expl);
 
     //自機の範囲　０～FIELD_W
     //カメラの範囲　０～(FIELD_W - SCREEN_W)
