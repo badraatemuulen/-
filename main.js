@@ -5,7 +5,7 @@ const DEBUG = true;
 const GAME_SPEED = 1000/60;
 
 //画面サイズ       （スクリーン＝カメラが捉えている所）
-const SCREEN_W = 180;
+const SCREEN_W = 320;
 const SCREEN_H = 320;
 
 //キャンバスサイズ  （キャンバス＝テレビ画面）
@@ -13,8 +13,8 @@ const CANVAS_W = SCREEN_W *2;
 const CANVAS_H = SCREEN_H *2;
 
 //フィールドサイズ  （フィールド＝サッカー場）
-const FIELD_W = SCREEN_W *2;
-const FIELD_H = SCREEN_H *2;
+const FIELD_W = SCREEN_W + 120;
+const FIELD_H = SCREEN_H + 40;
 
 //星の数
 const STAR_MAX = 300;
