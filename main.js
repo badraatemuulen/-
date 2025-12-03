@@ -120,9 +120,10 @@ function putInfo(){
 //ゲームループ
 function gameLoop(){
 
-    if( rand(0, 10)==1 )
-    teki.push(new Teki(39, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
-
+    if( rand(0, 10)==1 ){
+        let r = rand(0,1);
+        teki.push(new Teki(r, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+    }
     updateAll();
     drawAll();
     putInfo();
