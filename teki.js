@@ -8,11 +8,15 @@ class Teta extends CharaBase{
     }
     update(){
         super.update();
-        if(!jiki.muteki && checkHit(this.x, this.y, this.r,
+        if(!gameOver && !jiki.muteki && checkHit(this.x, this.y, this.r,
                     jiki.x, jiki.y, jiki.r)){
             this.kill = true;
-            jiki.damage = 10;
-            jiki.muteki = 60;
+            if((jiki.hp -= 30) <= 0){
+                gameOver = true;
+            } else {
+                jiki.damage = 10;
+                jiki.muteki = 60;
+            }
         }
         this.sn = 14 + ((this.count>>3)&1);
     }
@@ -20,13 +24,13 @@ class Teta extends CharaBase{
 
 //敵クラス
 class Teki extends CharaBase{       //CharaBaseを継承して作る
-    constructor( tnum, x, y, vx, vy){
+    constructor( t, x, y, vx, vy){
         super( 0, x, y, vx, vy);
-        this.flag = false;
-        //this.w = 20;
-        //this.h = 20;
-        this.r = 10;
-        this.tnum = tnum;
+        this.tnum  = tekiMaster[t].tnum;
+        this.r     = tekiMaster[t].r;
+        this.hp    = tekiMaster[t].hp;
+        this.score = tekiMaster[t].score;
+        this.flag  = false;
     }
 
     update(){
@@ -36,16 +40,22 @@ class Teki extends CharaBase{       //CharaBaseを継承して作る
         tekiFunc[this.tnum](this);
 
         //当たり判定
-        if(!jiki.muteki && checkHit(this.x, this.y, this.r,
-                        jiki.x, jiki.y, jiki.r)){
-                this.kill = true;
+        if(!gameOver && !jiki.muteki && checkHit(this.x, this.y, this.r,
+                    jiki.x, jiki.y, jiki.r)){
+            this.kill = true;
+            if((jiki.hp -= 30) <= 0){
+                gameOver = true;
+            } else {
                 jiki.damage = 10;
                 jiki.muteki = 60;
+            }
         }
     }
 }
 
+//弾を自機に向けて発射する
 function tekiShot(obj, speed){
+    if(gameOver)return;
     let an, dx, dy;
     an = Math.atan2( jiki.y - obj.y, jiki.x - obj.x );
     dx = Math.cos( an )* speed;

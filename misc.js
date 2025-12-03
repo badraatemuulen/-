@@ -92,6 +92,12 @@ function explosion( x, y, vx, vy ){
 document.addEventListener('keydown', (e) =>
 {
     key[e.code] = true;
+    if( gameOver && e.key.toLowerCase() === "r" ){
+        jiki = null;
+        jiki = new Jiki();
+        gameOver = false;
+        score = 0;
+    }
 });
 //キーボード離されたとき
 document.addEventListener('keyup', (e) =>
