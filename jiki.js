@@ -23,6 +23,10 @@ class Tama extends CharaBase{
                             teki[i].x, teki[i].y,
                             teki[i].vx>>3, teki[i].vy>>3);
                         score += teki[i].score;
+
+                        if(teki[i].mhp >= 1000){
+                            gameClear = true;
+                        }
                     } else {
                         expl.push( new Expl( 0, this.x, this.y, 0, 0 ) );
                     }

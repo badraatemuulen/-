@@ -92,11 +92,26 @@ function explosion( x, y, vx, vy ){
 document.addEventListener('keydown', (e) =>
 {
     key[e.code] = true;
-    if( gameOver && e.key.toLowerCase() === "r" ){
-        jiki = null;
+    if((gameOver || gameClear) && e.key.toLowerCase() === "r" ){
         jiki = new Jiki();
+        teki  = [];
+        teta  = [];
+        tama  = [];
+        expl  = [];
+
         gameOver = false;
+        gameClear = false;
         score = 0;
+
+        gameCount = 0;
+        gameWave  = 0;
+        gameRound = 0;
+
+        starSpeed    = 100;
+        starSpeedReq = 100;
+
+        bossHP  = 0;
+        bossMHP = 0;
     }
 });
 //キーボード離されたとき
