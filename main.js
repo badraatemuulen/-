@@ -149,12 +149,24 @@ function drawAll(){
         vcon.textBaseline = "middle";
         vcon.fillStyle = gameOver ? "red" : "yellow";
         const msg = gameOver ? "GAME OVER" : "GAME CLEAR";
-        vcon.fillText(msg, camera_x + SCREEN_W/2, camera_y + SCREEN_H/2);
+        
+        vcon.fillText(msg, camera_x + SCREEN_W/2, camera_y + SCREEN_H/2 - 20);
+
+        //サブメッセージ（Press R）
+        vcon.font = "20px 'Impact'";
+        vcon.textAlign = "center";
+        vcon.textBaseline = "middle";
+
+        vcon.strokeStyle = "black";
+        vcon.lineWidth = 4;
+        vcon.strokeText("Press R to restart", camera_x + SCREEN_W/2, camera_y + SCREEN_H/2 + 20);
+
+        vcon.fillStyle = "white";
+        vcon.fillText("Press R to restart", camera_x + SCREEN_W/2, camera_y + SCREEN_H/2 + 20);
     }
 
     //vcan → conへコピー
-    con.drawImage(vcan, camera_x, camera_y, SCREEN_W, SCREEN_H,
-        0, 0, CANVAS_W, CANVAS_H);
+    con.drawImage(vcan, camera_x, camera_y, SCREEN_W, SCREEN_H, 0, 0, CANVAS_W, CANVAS_H);
 }
 
 //情報の表示
