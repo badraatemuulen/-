@@ -42,6 +42,7 @@ let camera_y = 0;
 let gameOver  = false;
 let gameClear = false;
 let score = 0;
+let waveTimer = 0;
 
 //ボスHP
 let bossHP  = 0;
@@ -142,6 +143,26 @@ function drawAll(){
     vcon.textBaseline = "alphabetic";
     vcon.fillText("SCORE " +score, camera_x + 10, camera_y + 24);
 
+    // WAVE表示
+    if(waveTimer > 0){
+        const text = "WAVE " + (gameWave + 1);
+
+        vcon.font = "40px 'Impact'";
+        vcon.textAlign = "center";
+        vcon.textBaseline = "middle";
+
+        const x = camera_x + SCREEN_W / 2;
+        const y = camera_y + SCREEN_H / 2;
+
+        vcon.lineWidth = 4;
+        vcon.strokeStyle = "black";
+        vcon.strokeText(text, x, y);
+
+        vcon.fillStyle = "white";
+        vcon.fillText(text, x, y);
+    }
+
+
     //GAME OVER/CLEAR表示
     if (gameOver || gameClear) {
         vcon.font = "40px 'Impact'";
@@ -198,40 +219,51 @@ let starSpeedReq = 100;
 //ゲームループ
 function gameLoop(){
     if(!gameOver && !gameClear){
+        if(waveTimer > 0) waveTimer--;
+
         gameCount++;
         if(starSpeedReq > starSpeed) starSpeed++;
         if(starSpeedReq < starSpeed) starSpeed--;
         
         if(gameWave == 0){
-            if(rand(0, 15) == 1){
-                teki.push(new Teki(0, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+            if(waveTimer === 0){
+                if(rand(0, 15) == 1){
+                    teki.push(new Teki(0, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+                }
             }
             if(gameCount > 60 * 20){
                 gameWave++;
                 gameCount = 0;
                 starSpeedReq = 200;
+                waveTimer = 120;
             }
         }
         if(gameWave == 1){
-            if(rand(0, 15) == 1){
-                teki.push(new Teki(1, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+            if(waveTimer === 0){
+                if(rand(0, 15) == 1){
+                    teki.push(new Teki(1, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+                }
             }
             if(gameCount > 60 * 20){
                 gameWave++;
                 gameCount = 0;
                 starSpeedReq = 100;
+                waveTimer = 120;
             }
         }
         if(gameWave == 2){
-            if(rand(0, 10) == 1){
-                let r = rand(0, 1);
-                teki.push(new Teki(r, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+            if(waveTimer === 0){
+                if(rand(0, 10) == 1){
+                    let r = rand(0, 1);
+                    teki.push(new Teki(r, rand(0, FIELD_W)<<8, 0, 0, rand(300, 1200)));
+                }
             }
             if(gameCount > 60 * 20){
                 gameWave++;
                 gameCount = 0;
                 teki.push(new Teki(2, (FIELD_W/2)<<8, -(70<<8), 0, 200));
                 starSpeedReq = 600;
+                waveTimer = 120;
             }
         }
         /*
