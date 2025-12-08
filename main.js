@@ -141,7 +141,8 @@ function drawAll(){
     vcon.fillStyle = "white";
     vcon.textAlign = "left";
     vcon.textBaseline = "alphabetic";
-    vcon.fillText("SCORE " +score, camera_x + 10, camera_y + 24);
+    let scoreY = bossHP > 0 ? camera_y + 40 : camera_y + 24;
+    vcon.fillText("SCORE " +score, camera_x + 10, scoreY);
 
     // WAVE表示
     if(waveTimer > 0){
